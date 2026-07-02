@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Analytics</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body class="bg-light">
+
+    <div class="container mt-5">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <div>
+
+                <h2 class="fw-bold">
+                    <i class="bi bi-speedometer2 text-primary"></i>
+                    Payment Analytics Dashboard
+                </h2>
+
+                <small class="text-muted">
+
+                    Live Payment Monitoring System
+
+                </small>
+
+            </div>
+
+        </div>
+
+        <div class="d-flex gap-2 mb-4">
+
+            <a href="/" class="btn btn-primary rounded-pill px-4">
+
+                <i class="bi bi-house-fill"></i>
+
+                🏠 Home
+
+            </a>
+
+
+            <a href="/reconciliation/" class="btn btn-success">
+                <i class="bi bi-arrow-repeat"></i>
+                🔄 Run Reconciliation
+            </a>
+
+        </div>
+
+        <!-- Analytics Cards -->
+
+        <div class="row g-4">
+
+            <div class="col-lg-3 col-md-6">
+                <div class="card shadow-sm border-0 text-center h-100">
+                    <div class="card-body">
+                        <h6 class="text-muted">Total Transactions</h6>
+                        <h2>{{ total_transactions }}</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="card shadow-sm border-0 text-center h-100">
+                    <div class="card-body">
+                        <h6 class="text-muted">Success</h6>
+                        <h2 class="text-success">{{ success_count }}</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="card shadow-sm border-0 text-center h-100">
+                    <div class="card-body">
+                        <h6 class="text-muted">Failed</h6>
+                        <h2 class="text-danger">{{ failed_count }}</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="card shadow-sm border-0 text-center h-100">
+                    <div class="card-body">
+                        <h6 class="text-muted">Pending</h6>
+                        <h2 class="text-warning">{{ pending_count }}</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="card shadow-sm border-0 text-center h-100">
+                    <div class="card-body">
+                        <h6 class="text-muted">Revenue</h6>
+                        <h2 class="text-primary">₹{{ revenue }}</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="card shadow-sm border-0 text-center h-100">
+                    <div class="card-body">
+                        <h6 class="text-muted">Settled</h6>
+                        <h2 class="text-success">{{ settled_count }}</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="card shadow-sm border-0 text-center h-100">
+                    <div class="card-body">
+                        <h6 class="text-muted">Pending Settlement</h6>
+                        <h2 class="text-warning">{{ pending_settlement }}</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="card shadow-sm border-0 text-center h-100">
+                    <div class="card-body">
+                        <h6 class="text-muted">Settled Amount</h6>
+                        <h2 class="text-primary">₹{{ settled_amount }}</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="card shadow-sm border-0 text-center h-100">
+                    <div class="card-body">
+                        <h6 class="text-muted">Matched</h6>
+                        <h2 class="text-success">{{ matched_count }}</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="card shadow-sm border-0 text-center h-100">
+                    <div class="card-body">
+                        <h6 class="text-muted">Mismatch</h6>
+                        <h2 class="text-danger">{{ mismatch_count }}</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-12">
+                <div class="card shadow-sm border-0 text-center h-100">
+                    <div class="card-body">
+                        <h6 class="text-muted">Pending Reconciliation</h6>
+                        <h2 class="text-warning">{{ pending_recon }}</h2>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <!-- Success Per Gateway -->
+
+        <div class="card mt-4 shadow">
+
+            <div class="card-header bg-success text-white fw-bold">
+                Successful Payments Per Gateway
+            </div>
+
+            <div class="card-body">
+
+                <table class="table table-hover table-striped align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>Gateway</th>
+                            <th>Success Count</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for g in gateway_success %}
+
+                        <tr>
+                            <td>{{ g.gateway__name }}</td>
+                            <td>{{ g.total }}</td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+
+        </div>
+
+        <!-- Gateway Usage -->
+
+        <div class="card mt-4 shadow">
+
+            <div class="card-header bg-dark text-white fw-bold">
+                Gateway Usage
+            </div>
+
+            <div class="card-body">
+
+                <table class="table table-hover table-striped align-middle">
+                    <thead>
+                        <tr>
+                            <th>Gateway</th>
+                            <th>Total Transactions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for g in gateway_stats %}
+
+                        <tr>
+                            <td>{{ g.gateway__name }}</td>
+                            <td>{{ g.total }}</td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <div class="card mt-4 shadow">
+
+            <div class="card-header bg-primary text-white fw-bold">
+                Reconciliation Report
+
+            </div>
+
+            <div class="card-body">
+
+                <table class="table table-hover table-striped align-middle">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Transaction</th>
+                            <th>Settlement</th>
+                            <th>Status</th>
+                            <th>Remarks</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for r in recon_data %}
+
+                        <tr>
+
+                            <td>
+
+                                {{ r.transaction.id }}
+
+                            </td>
+
+                            <td>
+
+                                {% if r.settlement %}
+
+                                Settlement {{ r.settlement.id }}
+
+                                {% else %}
+
+                                -
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                {% if r.status == "MATCHED" %}
+
+                                <span class="badge bg-success">
+
+                                    MATCHED
+
+                                </span>
+
+                                {% elif r.status == "MISMATCH" %}
+
+                                <span class="badge bg-danger">
+
+                                    MISMATCH
+
+                                </span>
+
+                                {% else %}
+
+                                <span class="badge bg-warning text-dark">
+
+                                    PENDING
+
+                                </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                {{ r.remarks }}
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
